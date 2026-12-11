@@ -1,6 +1,6 @@
 # SJS Skills
 
-四个面向中文写作和中译英的 Codex 技能。可以整篇审阅，也可以只改你圈出的那一句。
+SJS Skills 把中文写作和中译英两套工作流程合在一个安装包里。中文稿还在修改时，可以先审阅全文、梳理论证，或只精简一句话。中文稿已定稿时，直接交给中译英技能，保留原文的语气、条件和数字。
 
 ## 一次安装四个技能
 
@@ -12,12 +12,14 @@
 
 ## 选哪个技能
 
+点击技能名称可以看到完整说明、原稿与改稿对照，以及可以直接复制的请求。一次只用适合当前任务的入口即可。
+
 | 技能 | 适合做什么 | 可以直接这样说 |
 | --- | --- | --- |
-| [`$natural-writing-workflow`](skills/natural-writing-workflow/SKILL.md) | 通读中文成稿，按需要调整论证、语言或个别句子 | 先列出最值得改的三句，给出原句、建议和理由，暂时别改全文。 |
-| [`$anti-defensive-writing`](skills/anti-defensive-writing/SKILL.md) | 梳理论文论证，删去没有依据的自我否定，保留影响结论的限制 | 检查结论段最后两句。把已经得到的结果说清楚，保留样本范围。 |
-| [`$humanizer-zh`](skills/humanizer-zh/SKILL.md) | 清理中文套话、重复和空泛修饰 | 把这段说明写得像平常说话，保留所有数字和我的语气。 |
-| [`$sjs-translation-workflow`](skills/sjs-translation-workflow/SKILL.md) | 逐句中译英、对照校订、统一术语和保留文档版式 | 按原文逐句翻译，使用美式拼写。保留表格和编号，不增加评价。 |
+| [中文成稿审阅与修改](skills/natural-writing-workflow/README.md) · `$natural-writing-workflow` | 通读成稿，找出前后矛盾或让读者误解的表述 | 先列出最值得改的三句，给出原句、建议和理由，暂时别改全文。 |
+| [学术论证与结论修改](skills/anti-defensive-writing/README.md) · `$anti-defensive-writing` | 梳理论文论证，删去空泛的自我否定，保留影响结论的限制 | 检查结论段最后两句。把已经得到的结果说清楚，保留样本范围。 |
+| [中文表达润色](skills/humanizer-zh/README.md) · `$humanizer-zh` | 清理套话、重复和空泛修饰 | 把这段说明写得像平常说话，保留所有数字和我的语气。 |
+| [自然中译英与英译校订](skills/sjs-translation-workflow/README.md) · `$sjs-translation-workflow` | 逐句中译英、对照校订、统一术语和保留文档版式 | 按原文逐句翻译，使用美式拼写。保留表格和编号，不增加评价。 |
 
 ## 更新和隐私
 
