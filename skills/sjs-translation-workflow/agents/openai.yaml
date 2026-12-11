@@ -1,0 +1,4 @@
+interface:
+  display_name: "自然中译英与英译校订"
+  short_description: "逐句翻译中文并对照原文校订英文，保留语气、数字和跨文件术语"
+  default_prompt: "请用 $sjs-translation-workflow 将这份中文逐句译成自然的英文，保留原文语气、信息和格式。"

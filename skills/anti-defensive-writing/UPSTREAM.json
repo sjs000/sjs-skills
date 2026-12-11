@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/Adkid-Zephyr/anti-defensive-writing-Skill",
+  "commit": "82d31402caa0db1790026824399044538483171b",
+  "source_path": "skills/anti-defensive-writing/SKILL.md",
+  "retrieved_on": "2026-10-10",
+  "license": "MIT",
+  "upstream_skill_sha256": "6f072e66f6adf813bc1b4291754f2bc07ed4e65a398359844e97bfa215a1c28e",
+  "upstream_license_sha256": "fdf440e5214588d9edcdc1ec315cddbd8525fe509242c24989a8472d283325f4",
+  "variant": "Chinese academic adaptation; original retained as reference only"
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "中文表达润色"
+  short_description: "精简中文成稿的套话和重复，保留事实、语气与作者原有的表达习惯"
+  default_prompt: "请用 $humanizer-zh 润色这段中文，删去重复和空话，保留原文的事实、限定和语气。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,7 @@
+interface:
+  display_name: "学术论证与表达"
+  short_description: "围绕问题组织证据，减少重复自我否定，清楚说明研究发现及其适用条件"
+  default_prompt: "请使用 $anti-defensive-writing 修改这段学术文字，讲清问题、证据和判断，保留必要的反证与适用条件。"
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.natural-writing/
+.natural-writing-cache/
+.codex/
+.DS_Store
+*.doc
+*.docx
+*.pdf
+*.zip
+*.log
+*.key
+*.pem

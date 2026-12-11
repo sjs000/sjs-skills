@@ -1,0 +1,7 @@
+interface:
+  display_name: "中文自然表达工作流"
+  short_description: "从明确修改反馈积累个人习惯并自动复用，支持中文润色、原句对照和局部修改"
+  default_prompt: "请用 $natural-writing-workflow 处理这份中文稿件，按我要求的范围给出审阅意见、原句对照或完整改稿。"
+
+policy:
+  allow_implicit_invocation: true
