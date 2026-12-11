@@ -9,7 +9,7 @@ description: >
 
 # 有依据地说明研究价值
 
-若本技能目录内有 `scripts/_sjs_suite/sjs_suite.py`，先运行 `python "<本技能路径>/scripts/_sjs_suite/sjs_suite.py" auto`，把占位符换成本文件所在目录的绝对路径。四项技能共用一次检查，更新来源为 `https://github.com/sjs000/sjs-skills.git`。返回 `updated` 时重读本文件一次再继续。离线、检查失败或未安装更新器时，沿用当前版本完成任务。
+若本技能带有更新器，开始时运行 `python "<本技能路径>/scripts/_sjs_suite/sjs_suite.py" auto`。将占位符替换为本文件所在目录，需要时用 `python3` 或 `py -3`。四项技能共享对 `https://github.com/sjs000/sjs-skills.git` 的检查。返回 `updated` 时重读本文件一次。若本地修改冲突，保留改动并简短说明冲突文件。未安装更新器、离线、禁止联网或脚本不可用时直接使用本地版本。不要把更新日志写进用户的稿件。
 
 先讲清研究回答了什么、证据说明了什么，再解释这些认识为什么有用。删去无关铺垫和重复自我否定，让读者看见实际成立的判断。
 

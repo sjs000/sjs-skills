@@ -45,6 +45,8 @@ class PublicInstall(unittest.TestCase):
             shutil.copy2(ROOT / "install.py", remote)
             first = publish()
             run("git", "clone", "--depth", "1", "--branch", "main", URL)
+            # A user may clone from the browser link without the .git suffix.
+            run("git", "-C", clone, "remote", "set-url", "origin", URL.removesuffix(".git"))
             result = json.loads(run(sys.executable, clone / "install.py"))
             self.assertEqual((result["repo"], result["revision"]), (URL, first))
             self.assertEqual(set(result["skills"]), NAMES)
@@ -66,3 +68,15 @@ class PublicInstall(unittest.TestCase):
                 self.assertEqual(info["status"], "updated" if index == 0 else "skipped")
                 self.assertEqual(info["revision"], second)
                 self.assertEqual((home / "skills" / name / "fixture.txt").read_bytes(), b"new")
+
+            # Never adopt an unrelated directory that appears on the public branch.
+            unexpected = remote / "skills/extra-skill"
+            unexpected.mkdir()
+            (unexpected / "SKILL.md").write_text("unrelated", encoding="utf-8")
+            publish()
+            blocked = subprocess.run([sys.executable, updater, "update"], cwd=root, env=env,
+                                     capture_output=True, encoding="utf-8", timeout=60)
+            self.assertEqual(blocked.returncode, 1)
+            self.assertIn("Unexpected public suite inventory", blocked.stdout)
+            self.assertFalse((home / "skills/extra-skill").exists())
+            self.assertEqual(json.loads(settings.read_bytes())["revision"], second)

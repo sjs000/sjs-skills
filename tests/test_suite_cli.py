@@ -75,7 +75,9 @@ class SuiteCommandLine(unittest.TestCase):
         second, new = f.snapshot("two")
         f.env["PATH"] = ""
         launcher = [sys.executable, f.source / "tools" / "sjs_suite.py"]
-        f.run_command([*launcher, "install", "--home", f.home, "--snapshot", first, "--revision", old])
+        # This fixture has its own synthetic skill names, not the published inventory.
+        f.run_command([*launcher, "install", "--home", f.home, "--repo",
+                       "https://fixture.invalid/suite.git", "--snapshot", first, "--revision", old])
         update = [*launcher, "update", "--home", f.home, "--snapshot", second, "--revision", new]
         f.run_command([*update, "--if-current", new], expected=1)
         self.assertEqual(json.loads(f.installed_command("status"))["revision"], old)

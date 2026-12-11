@@ -18,6 +18,8 @@ from suite_install import recover, sync
 
 
 DEFAULT_REPO = "https://github.com/sjs000/sjs-skills.git"
+PUBLIC_SKILLS = {"anti-defensive-writing", "humanizer-zh", "natural-writing-workflow",
+                 "sjs-translation-workflow"}
 BRANCH = "main"
 CACHE_REF = "refs/sjs-suite/main"
 CHECK_INTERVAL = 24 * 60 * 60
@@ -115,6 +117,8 @@ def git(directory, *arguments, stdin=None, stdout=None):
 def origin(value, base=None):
     if not value or value.startswith("-") or any(ord(c) < 32 for c in value):
         raise ValueError("Invalid repository origin.")
+    if value.rstrip("/").removesuffix(".git") == DEFAULT_REPO.removesuffix(".git"):
+        return DEFAULT_REPO
     if "://" in value:
         url = urlsplit(value)
         if (url.scheme not in ("https", "ssh") or not url.hostname or url.password is not None
@@ -219,6 +223,14 @@ def result(status, settings=None, **extra):
 
 
 def apply(source, skills_dir, state_dir, repo, revision):
+    if repo == DEFAULT_REPO:
+        found = {p.name for p in (source / "skills").iterdir() if p.is_dir()}
+        if found != PUBLIC_SKILLS:
+            raise ValueError("Unexpected public suite inventory. Keep the existing installation and review the release.")
+        for name in found:
+            entry = source / "skills" / name / "SKILL.md"
+            if not entry.is_file() or "scripts/_sjs_suite/sjs_suite.py" not in entry.read_text(encoding="utf-8"):
+                raise ValueError("Missing skill instructions or updater reference: " + name)
     settings = dict(repo=repo, ref=BRANCH, revision=revision, checked_at=int(time.time()), retry_after=0)
     intent = state_dir / "pending-settings.json"
     write_json(intent, settings)
@@ -263,6 +275,9 @@ def run(args, home):
             requested = origin(git(source, "config", "--local", "--get", "remote.origin.url")
                                .decode("utf-8").strip(), source)
         repo = origin(requested) if requested else (settings["repo"] if settings else DEFAULT_REPO)
+        if settings and origin(settings["repo"]) == DEFAULT_REPO:
+            settings["repo"] = DEFAULT_REPO
+            repo = origin(repo)
         if settings and settings["repo"] != repo:
             raise ValueError("The installed suite is associated with another repository.")
         if snapshot:
@@ -282,6 +297,8 @@ def run(args, home):
                     raise
                 settings["retry_after"] = now + RETRY_INTERVAL
                 write_json(state_dir / "settings.json", settings)
+                if repo == DEFAULT_REPO:
+                    return result("offline", settings, detail=str(exc))
                 check = {k: settings[k] for k in ("repo", "ref", "revision")}
                 print("SJS_CONNECTOR_CHECK " + json.dumps(check), file=sys.stderr)
                 return result("offline", settings, SJS_CONNECTOR_CHECK=check, detail=str(exc))
